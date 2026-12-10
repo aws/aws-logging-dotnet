@@ -58,15 +58,28 @@ namespace AWS.Logger.TestUtils
             
             if (describeLogstreamsResponse.LogStreams.Count > 0)
             {
-                FilterLogEventsResponse filterLogEventsResponse = await _testFixture.Client.
-                    FilterLogEventsAsync(new FilterLogEventsRequest
-                    {
-                        FilterPattern = filterPattern,
-                        LogGroupName = logGroupName,
-                        LogStreamNames = new List<string> { describeLogstreamsResponse.LogStreams[0].LogStreamName }
-                    });
+                // FilterLogEvents can return an empty page together with a NextToken while there are more events
+                // to search, so follow the token instead of treating the first empty page as "not found".
+                string nextToken = null;
+                do
+                {
+                    FilterLogEventsResponse filterLogEventsResponse = await _testFixture.Client.
+                        FilterLogEventsAsync(new FilterLogEventsRequest
+                        {
+                            FilterPattern = filterPattern,
+                            LogGroupName = logGroupName,
+                            LogStreamNames = new List<string> { describeLogstreamsResponse.LogStreams[0].LogStreamName },
+                            NextToken = nextToken
+                        });
 
-                return filterLogEventsResponse.Events.Count > 0;
+                    if (filterLogEventsResponse.Events?.Count > 0)
+                    {
+                        return true;
+                    }
+                    nextToken = filterLogEventsResponse.NextToken;
+                } while (!string.IsNullOrEmpty(nextToken));
+
+                return false;
             }
             else
             {
@@ -198,6 +211,10 @@ namespace AWS.Logger.TestUtils
 
         protected async Task MultiThreadBufferFullTestGroup(string logGroupName)
         {
+            // This allows the fixture to delete the group at the end,
+            // whether or not the test passes
+            _testFixture.LogGroupNameList.Add(logGroupName);
+
             var tasks = new List<Task>();
             var streamNames = new List<string>();
             var count = MULTITHREADTEST_COUNT;
@@ -209,8 +226,6 @@ namespace AWS.Logger.TestUtils
             }
             await Task.WhenAll(tasks.ToArray());
             Assert.True(await NotifyLoggingCompleted(logGroupName, "maximum"));
-
-            _testFixture.LogGroupNameList.Add(logGroupName);
         }
 
 
