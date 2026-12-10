@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net472;netstandard2.0;net8.0</TargetFrameworks>
+        <TargetFrameworks>net472;netstandard2.0;net8.0;net10.0;net11.0</TargetFrameworks>
         
         <Description>AWS Core logging library used to send logging messages to Amazon CloudWatch Logs</Description>
         <Authors>Amazon Web Services</Authors>
@@ -30,7 +30,7 @@
         <Version>4.0.3</Version>
     </PropertyGroup>
     
-    <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
         <IsTrimmable>true</IsTrimmable>
     </PropertyGroup>
     
@@ -41,8 +41,8 @@
     </ItemGroup>
     
     <ItemGroup>
-        <PackageReference Include="AWSSDK.CloudWatchLogs" Version="4.0.13.3" />
-        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
+        <PackageReference Include="AWSSDK.CloudWatchLogs" Version="4.1.0.5" />
+        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
     </ItemGroup>
 
 </Project>
