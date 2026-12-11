@@ -3,11 +3,12 @@ version: 0.2
 phases:
   install:
     runtime-versions:
-      dotnet: 8.x
+      dotnet: 10.x
     commands:
-      # Mono is needed to run the tests on Linux
-      - curl https://download.mono-project.com/repo/centos8-stable.repo | tee /etc/yum.repos.d/mono-stable.repo
-      - dnf install -y mono-complete mono-devel
+      # Find and delete the global.json files that were added by CodeBuild. This causes issues when multiple SDKs are installed.
+      - find / -type f -name 'global.json' -delete
+      # The libraries also target .NET 11, which needs the .NET 11 SDK to build.
+      - curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel 11.0
   build:
     commands:
       - dotnet test --verbosity normal test/AWS.Logger.AspNetCore.Tests/AWS.Logger.AspNetCore.Tests.csproj --configuration Release --logger trx --results-directory ./testresults

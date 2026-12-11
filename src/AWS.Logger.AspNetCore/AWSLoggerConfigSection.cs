@@ -146,8 +146,14 @@ namespace Microsoft.Extensions.Configuration
         public AWSLoggerConfigSection(IConfiguration loggerConfigSection)
         {
             Config.LogGroup = loggerConfigSection[LOG_GROUP];
-            Config.DisableLogGroupCreation = loggerConfigSection.GetValue<bool>(DISABLE_LOG_GROUP_CREATION);
-            Config.NewLogGroupRetentionInDays = loggerConfigSection.GetValue<int?>(NEW_LOG_GROUP_RETENTION_IN_DAYS);
+            if (loggerConfigSection[DISABLE_LOG_GROUP_CREATION] != null)
+            {
+                Config.DisableLogGroupCreation = Boolean.Parse(loggerConfigSection[DISABLE_LOG_GROUP_CREATION]);
+            }
+            if (!string.IsNullOrEmpty(loggerConfigSection[NEW_LOG_GROUP_RETENTION_IN_DAYS]))
+            {
+                Config.NewLogGroupRetentionInDays = Int32.Parse(loggerConfigSection[NEW_LOG_GROUP_RETENTION_IN_DAYS]);
+            }
             if (loggerConfigSection[REGION] != null)
             {
                 Config.Region = loggerConfigSection[REGION];
