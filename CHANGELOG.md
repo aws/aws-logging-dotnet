@@ -1,3 +1,26 @@
+## Release 2026-12-11
+
+### AWS.Logger.AspNetCore (4.1.0)
+* Updated the AWS SDK for .NET dependencies to version 4.1
+* Added the net10.0 and net11.0 target frameworks
+* Updated dependencies to address known vulnerabilities
+### AWS.Logger.Core (4.1.0)
+* Updated the AWS SDK for .NET dependencies to version 4.1
+* Added the net10.0 and net11.0 target frameworks
+* Updated dependencies to address known vulnerabilities
+### AWS.Logger.Log4net (4.2.0)
+* Updated the AWS SDK for .NET dependencies to version 4.1
+* Added the net10.0 and net11.0 target frameworks
+* Updated dependencies to address known vulnerabilities
+### AWS.Logger.SeriLog (4.1.0)
+* Updated the AWS SDK for .NET dependencies to version 4.1
+* Added the net10.0 and net11.0 target frameworks
+* Updated dependencies to address known vulnerabilities
+### NLog.AWS.Logger (5.1.0)
+* Updated the AWS SDK for .NET dependencies to version 4.1
+* Added the net10.0 and net11.0 target frameworks
+* Updated dependencies to address known vulnerabilities
+
 ## Release 2026-04-29
 
 ### AWS.Logger.Log4net (4.1.0)
